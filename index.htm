@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>Источник</title></head>
+<body>
+<video id="local" autoplay playsinline muted style="width:200px"></video>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+const peer = new Peer("cam-source-123"); // уникальный ID
+
+peer.on("open", async (id) => {
+  const stream = await navigator.mediaDevices.getUserMedia({
+    video: { facingMode: "user" }, audio: true
+  });
+  document.getElementById("local").srcObject = stream;
+
+  peer.on("call", (call) => {
+    call.answer(stream); // отвечаем видео
+  });
+});
+</script>
+</body>
+</html>
